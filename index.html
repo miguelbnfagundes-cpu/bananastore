@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="Conheça a bananastore: uma loja de demonstração com catálogo, carrinho e atendimento pelo Discord.">
+  <title>bananastore — loja de demonstração</title>
+  <style>
+    :root{color-scheme:light;--bg:#fffaf0;--card:#fff;--ink:#28231d;--muted:#766d60;--accent:#f6cb35;--accent-dark:#e6b91b;--line:#eee3cf;--green:#28794d;--shadow:0 12px 32px #49391410}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}
+    .top{position:sticky;top:0;z-index:5;background:#fffaf0ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.bar{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px}.logo{font-size:21px;font-weight:850;letter-spacing:-.04em;text-decoration:none;white-space:nowrap}.logo span{color:#a87400}.search{flex:1;min-width:80px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.cartbtn,.primary{border:0;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:750;padding:11px 17px}.cartbtn:hover,.primary:hover{background:var(--accent-dark)}.badge{margin-left:7px;background:var(--ink);color:var(--accent);padding:1px 8px;border-radius:999px}
+    .hero,.cats,.grid,.policies{max-width:1120px;margin:auto;padding-left:20px;padding-right:20px}.hero{padding-top:46px;padding-bottom:15px}.eyebrow{display:inline-block;padding:5px 11px;background:#fff0bd;border-radius:99px;color:#765500;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.hero h1{max-width:750px;margin:12px 0 8px;font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.055em}.hero p{max-width:650px;margin:0;color:var(--muted);font-size:18px}.demo{margin:22px 20px 6px;padding:14px 17px;border:1px solid #e8c85b;border-radius:14px;background:#fff4ce;color:#58440a;font-size:14px}.demo strong{display:block;margin-bottom:2px}
+    .cats{display:flex;gap:8px;overflow:auto;padding-top:18px;padding-bottom:14px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:8px 15px;background:#fff;color:var(--ink)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding-top:8px;padding-bottom:52px}.card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}.pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:76px}.body{display:flex;flex:1;flex-direction:column;padding:17px}.body h2{margin:0;font-size:18px}.desc{flex:1;margin:4px 0;color:var(--muted);font-size:14px}.price{margin-top:8px;font-size:21px;font-weight:800}.add{margin-top:12px;padding:11px;border:0;border-radius:10px;background:var(--accent);font-weight:750}.empty{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted)}
+    .policies{padding-bottom:44px}.policies h2{font-size:24px;letter-spacing:-.03em}.policy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.box{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.box h3{margin:0 0 8px;font-size:17px}.box p{margin:0 0 9px;color:var(--muted)}.box p:last-child{margin:0}.foot{padding:24px 20px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}.foot b{color:var(--ink)}
+    .shade{position:fixed;inset:0;z-index:9;background:#0007;opacity:0;pointer-events:none;transition:opacity .2s}.shade.on{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:10;inset:0 0 0 auto;display:flex;width:min(430px,100%);flex-direction:column;border-left:1px solid var(--line);background:var(--bg);transform:translateX(100%);transition:transform .24s}.drawer.on{transform:none}.dh{display:flex;align-items:center;justify-content:space-between;padding:17px;border-bottom:1px solid var(--line)}.dh h2{margin:0;font-size:20px}.close{border:0;background:transparent;font-size:28px}.items{flex:1;overflow:auto;padding:8px 17px}.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.icon{display:grid;width:48px;height:48px;place-items:center;border-radius:11px;font-size:27px}.item-info{flex:1}.item-info b,.item-info small{display:block}.item-info small{color:var(--muted)}.qty{display:flex;align-items:center;gap:7px}.qty button{width:29px;height:29px;border:1px solid var(--line);border-radius:8px;background:#fff}.foot-cart{display:flex;flex-direction:column;gap:10px;padding:16px;border-top:1px solid var(--line)}.total{display:flex;justify-content:space-between;font-size:19px;font-weight:800}.foot-cart input,.foot-cart textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}.notice{padding:10px;border:1px solid #e8c85b;border-radius:10px;background:#fff4ce;color:#58440a;font-size:13px}.action{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700}.send{display:block;padding:12px;border-radius:10px;background:var(--green);color:white;text-align:center;text-decoration:none;font-weight:750}.send[aria-disabled=true]{opacity:.45;pointer-events:none}.note{margin:0;color:var(--muted);font-size:12px}.toast{position:fixed;z-index:20;bottom:22px;left:50%;padding:10px 17px;border-radius:99px;background:var(--ink);color:white;opacity:0;transform:translate(-50%,20px);transition:.2s;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:600px){.bar{gap:8px;padding:10px 12px}.logo{font-size:18px}.search{padding:9px 11px}.cartbtn{padding:10px 12px}.hero,.cats,.grid,.policies{padding-left:14px;padding-right:14px}.hero{padding-top:32px}.demo{margin-left:14px;margin-right:14px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="bar">
+    <a class="logo" href="#inicio" aria-label="bananastore início">🍌 banana<span>store</span></a>
+    <input class="search" id="q" type="search" placeholder="Buscar produtos…" aria-label="Buscar produtos">
+    <button class="cartbtn" id="openCart" aria-label="Abrir carrinho">Carrinho<span class="badge" id="count">0</span></button>
+  </div></header>
+  <main id="inicio">
+    <section class="hero"><span class="eyebrow">Loja de demonstração</span><h1>Bem-vindo à bananastore</h1><p>Explore o catálogo, teste o carrinho e conheça como seria a experiência de compra. Dúvidas? Fale com a gente pelo Discord.</p></section>
+    <aside class="demo"><strong>⚠️ Esta é uma demonstração</strong>O produto, preço e checkout são ilustrativos. Não faça pagamentos: esta página não processa compras nem confirma pedidos.</aside>
+    <nav class="cats" id="cats" aria-label="Categorias"></nav>
+    <section class="grid" id="grid" aria-label="Produtos"></section>
+    <section class="policies" id="politicas"><h2>Entrega e reembolso</h2><div class="policy-grid">
+      <article class="box"><h3>🚚 Entrega</h3><p>Este catálogo é demonstrativo e não entrega produtos. Em uma loja ativa, os prazos e a forma de entrega devem ser informados aqui.</p></article>
+      <article class="box"><h3>↩️ Reembolsos</h3><p>Nenhuma compra é realizada por esta demonstração. Antes de publicar uma loja real, informe claramente os termos de compra e reembolso aplicáveis.</p></article>
+    </div></section>
+  </main>
+  <footer class="foot"><b>🍌 bananastore</b><br><a href="#politicas">Entrega e reembolso</a> · <a href="https://discord.gg/3xzDap5wSh" target="_blank" rel="noopener noreferrer">Discord</a> · Demonstração sem pagamentos</footer>
+  <div class="shade" id="shade"></div>
+  <aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+    <div class="dh"><h2>Seu carrinho</h2><button class="close" id="closeCart" aria-label="Fechar carrinho">×</button></div>
+    <div class="items" id="items"></div>
+    <div class="foot-cart" id="foot"><div class="total"><span>Total ilustrativo</span><span id="total">R$ 0,00</span></div>
+      <input id="nome" placeholder="Seu nome (opcional)" autocomplete="name"><textarea id="end" rows="2" placeholder="Observação (opcional)"></textarea>
+      <div class="notice">Demonstração: nenhum pagamento será solicitado ou processado. O resumo copiado está marcado como teste.</div>
+      <a class="send" id="send" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Copiar resumo de teste e abrir Discord</a>
+      <button class="action" id="copy">Copiar resumo de teste</button><p class="note">O resumo é apenas ilustrativo. Não envie pagamentos nem dados sensíveis.</p>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const LOJA="bananastore", DISCORD="https://discord.gg/3xzDap5wSh";
+    const PRODUTOS=[{id:1,n:"Código de resgate (demonstração)",d:"Exemplo de produto digital para mostrar o funcionamento do catálogo.",p:10,c:"Demo",e:"🍌",bg:"#f6e7b8"}];
+    let cart={};try{cart=JSON.parse(localStorage.getItem("cart-"+LOJA)||"{}");if(!cart||typeof cart!=="object"||Array.isArray(cart))cart={}}catch{cart={}}
+    let cat="Todos";const $=id=>document.getElementById(id);const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+    function save(){try{localStorage.setItem("cart-"+LOJA,JSON.stringify(cart))}catch{toast("Não foi possível salvar o carrinho neste navegador")}}
+    function toast(message){const t=$("toast");t.textContent=message;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1700)}
+    function renderCats(){const cats=["Todos",...new Set(PRODUTOS.map(p=>p.c))];$("cats").innerHTML=cats.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${c}</button>`).join("")}
+    function renderGrid(){const q=$("q").value.trim().toLowerCase();const list=PRODUTOS.filter(p=>(cat==="Todos"||p.c===cat)&&(p.n+" "+p.d).toLowerCase().includes(q));$("grid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic" style="background:${p.bg}" aria-hidden="true">${p.e}</div><div class="body"><h2>${p.n}</h2><div class="desc">${p.d}</div><div class="price">${brl(p.p)}</div><button class="add" data-id="${p.id}">Adicionar ao carrinho</button></div></article>`).join(""):`<div class="empty">Nenhum produto por aqui ainda.</div>`}
+    function find(id){return PRODUTOS.find(p=>p.id===Number(id))}
+    function orderText(){let lines=[],total=0;Object.keys(cart).forEach(id=>{const p=find(id),qty=Number(cart[id]);if(!p||!Number.isInteger(qty)||qty<1)return;const subtotal=p.p*qty;total+=subtotal;lines.push(`${qty}x ${p.n} – ${brl(subtotal)}`)});return `[DEMONSTRAÇÃO — NÃO É UM PEDIDO REAL]\n\nOlá! Este é um resumo de teste da ${LOJA}:\n\n${lines.join("\n")}\n\nTotal ilustrativo: ${brl(total)}\nNome: ${$("nome").value.trim()||"-"}\nObservação: ${$("end").value.trim()||"-"}\n\nNão realize pagamentos.`}
+    function renderCart(){const ids=Object.keys(cart).filter(id=>find(id)&&Number.isInteger(Number(cart[id]))&&Number(cart[id])>0);let total=0,count=0;$("items").innerHTML=ids.length?ids.map(id=>{const p=find(id),qty=Number(cart[id]);total+=p.p*qty;count+=qty;return `<div class="item"><div class="icon" style="background:${p.bg}">${p.e}</div><div class="item-info"><b>${p.n}</b><small>${brl(p.p)}</small></div><div class="qty"><button data-m="${p.id}" aria-label="Diminuir quantidade">−</button><span>${qty}</span><button data-a="${p.id}" aria-label="Aumentar quantidade">+</button></div></div>`}).join(""):`<p class="empty">Seu carrinho está vazio.</p>`;$("count").textContent=count;$("total").textContent=brl(total);$("foot").style.display=ids.length?"flex":"none";const ok=ids.length>0;const send=$("send");send.setAttribute("aria-disabled",ok?"false":"true");send.href=ok?DISCORD:"#"}
+    function openCart(open){$("drawer").classList.toggle("on",open);$("shade").classList.toggle("on",open);$("drawer").setAttribute("aria-hidden",String(!open));if(open)$("closeCart").focus()}
+    $("cats").addEventListener("click",e=>{const c=e.target.dataset.c;if(c){cat=c;renderCats();renderGrid()}});$("q").addEventListener("input",renderGrid);
+    $("grid").addEventListener("click",e=>{const id=e.target.dataset.id;if(id){cart[id]=(Number(cart[id])||0)+1;save();renderCart();toast("Adicionado ao carrinho")}});
+    $("items").addEventListener("click",e=>{const a=e.target.dataset.a,m=e.target.dataset.m;if(a)cart[a]=(Number(cart[a])||0)+1;if(m){cart[m]=(Number(cart[m])||0)-1;if(cart[m]<=0)delete cart[m]}save();renderCart()});
+    ["nome","end"].forEach(id=>$(id).addEventListener("input",renderCart));$("openCart").addEventListener("click",()=>openCart(true));$("closeCart").addEventListener("click",()=>openCart(false));$("shade").addEventListener("click",()=>openCart(false));document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
+    async function copyOrder(){try{await navigator.clipboard.writeText(orderText());toast("Resumo de teste copiado")}catch{toast("Não foi possível copiar. Verifique as permissões do navegador.")}}
+    $("copy").addEventListener("click",copyOrder);$("send").addEventListener("click",e=>{if(e.currentTarget.getAttribute("aria-disabled")==="true"){e.preventDefault();return}copyOrder()});renderCats();renderGrid();renderCart();
+  </script>
+</body>
+</html>
